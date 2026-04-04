@@ -156,7 +156,7 @@ return [
     'layout_boxed' => null,
     'layout_fixed_sidebar' => null,
     'layout_fixed_navbar' => null,
-    'layout_fixed_footer' => null,
+    'layout_fixed_footer' => true,
     'layout_dark_mode' => null,
 
     /*
@@ -256,7 +256,7 @@ return [
     |
     */
 
-    'use_route_url' => false,
+    'use_route_url' => true,
     'dashboard_url' => 'home',
     'logout_url' => 'logout',
     'login_url' => 'login',
@@ -323,13 +323,18 @@ return [
         ['header' => 'EVENT MANAGEMENT'],
         [
             'text' => 'All Events',
-            'url' => 'admin/settings',
+            'route' => 'activities.index',
             'icon' => 'fas fa-fw fa-user',
         ],
         [
             'text' => 'New Event',
-            'url' => 'admin/settings',
+            'route' => 'activities.create',
             'icon' => 'fas fa-fw fa-lock',
+        ],
+        [
+            'text' => 'Speakers',
+            'route' => 'speakers.index',
+            'icon' => 'fas fa-fw fa-users',
         ],
         ['header' => 'CERTIFICATES'],
         ['header' => 'ASSESSMENT'],
