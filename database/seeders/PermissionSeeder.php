@@ -10,18 +10,18 @@ class PermissionSeeder extends Seeder
     public function run(): void
     {
         $rows = [
-            ['name' => 'manage_users', 'description' => 'Create, update, and deactivate users'],
-            ['name' => 'manage_roles', 'description' => 'Manage roles and permissions'],
-            ['name' => 'create_activity', 'description' => 'Create activities'],
-            ['name' => 'edit_activity', 'description' => 'Edit activities'],
-            ['name' => 'delete_activity', 'description' => 'Delete activities'],
-            ['name' => 'manage_participants', 'description' => 'Manage staff participation'],
-            ['name' => 'manage_expenses', 'description' => 'Manage training expenses'],
-            ['name' => 'manage_payments', 'description' => 'Manage registration fee payments'],
-            ['name' => 'manage_evaluations', 'description' => 'Create and manage evaluation forms'],
-            ['name' => 'issue_certificates', 'description' => 'Generate and send certificates'],
-            ['name' => 'view_reports', 'description' => 'View generated reports'],
-            ['name' => 'generate_reports', 'description' => 'Generate reports'],
+            ['name' => 'manage_users', 'guard_name' => 'web'],
+            ['name' => 'manage_roles', 'guard_name' => 'web'],
+            ['name' => 'create_activity', 'guard_name' => 'web'],
+            ['name' => 'edit_activity', 'guard_name' => 'web'],
+            ['name' => 'delete_activity', 'guard_name' => 'web'],
+            ['name' => 'manage_participants', 'guard_name' => 'web'],
+            ['name' => 'manage_expenses', 'guard_name' => 'web'],
+            ['name' => 'manage_payments', 'guard_name' => 'web'],
+            ['name' => 'manage_evaluations', 'guard_name' => 'web'],
+            ['name' => 'issue_certificates', 'guard_name' => 'web'],
+            ['name' => 'view_reports', 'guard_name' => 'web'],
+            ['name' => 'generate_reports', 'guard_name' => 'web'],
         ];
 
         foreach ($rows as $row) {

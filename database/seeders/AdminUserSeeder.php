@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use Spatie\Permission\Models\Role;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -27,20 +29,28 @@ class AdminUserSeeder extends Seeder
             ]
         );
 
-        $user = DB::table('users')->where('email', 'admin@example.com')->first();
-        $role = DB::table('roles')->where('name', 'Admin')->first();
+        $user = User::where('email', 'admin@example.com')->first();
 
-        if ($user && $role) {
-            DB::table('user_roles')->updateOrInsert(
-                [
-                    'user_id' => $user->id,
-                    'role_id' => $role->id,
-                ],
-                [
-                    'updated_at' => now(),
-                    'created_at' => now(),
-                ]
-            );
-        }
+        $user->assignRole('Admin');
+
+        // $user = User::where('email', 'admin@example.com')->first();
+
+
+        // $role = Role::create(['name' => 'Super-Admin']);
+
+        //$user->assignRole('Admin');
+
+        // if ($user && $role) {
+        //     DB::table('user_roles')->updateOrInsert(
+        //         [
+        //             'user_id' => $user->id,
+        //             'role_id' => $role->id,
+        //         ],
+        //         [
+        //             'updated_at' => now(),
+        //             'created_at' => now(),
+        //         ]
+        //     );
+        // }
     }
 }

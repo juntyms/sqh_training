@@ -70,7 +70,7 @@ class RolePermissionSeeder extends Seeder
                     continue;
                 }
 
-                DB::table('role_permissions')->updateOrInsert(
+                DB::table('role_has_permissions')->updateOrInsert(
                     [
                         'role_id' => $role->id,
                         'permission_id' => $permission->id,
