@@ -46,6 +46,8 @@
     <div class="col-md-6">
         {!! html()->label('Max Participants', 'max_participants') !!}
         {!! html()->number('max_participants', null, 1)->class('form-control')->placeholder('Enter max participants') !!}
+        <label for="status">Event Status</label>
+        {!! html()->select('activity_status_id', $activityStatus, null)->class('form-control') !!}
     </div>
     <div class="col-md-2">
         <label for="">Select Options</label>

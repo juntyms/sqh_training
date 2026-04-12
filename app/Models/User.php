@@ -39,7 +39,7 @@ class User extends Authenticatable
 
     // public function roles(): BelongsToMany
     // {
-    //     return $this->belongsToMany(Role::class, 'user_roles')
+    //     return $this->belongsToMany(Role::class, 'model_has_roles', 'model_id', 'role_id')
     //         ->withTimestamps();
     // }
 
@@ -99,6 +99,6 @@ class User extends Authenticatable
 
     public function adminlte_image()
     {
-        return '';
+        return asset('images.png');
     }
 }

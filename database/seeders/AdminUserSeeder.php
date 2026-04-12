@@ -31,7 +31,10 @@ class AdminUserSeeder extends Seeder
 
         $user = User::where('email', 'admin@example.com')->first();
 
+
         $user->assignRole('Admin');
+        $user->assignRole('General Manager');
+
 
         // $user = User::where('email', 'admin@example.com')->first();
 

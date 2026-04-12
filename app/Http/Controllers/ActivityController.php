@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Activity;
+use App\Models\ActivityStatus;
 use App\Models\ActivityType;
 use App\Models\Speaker;
 use App\Services\ActivityService;
@@ -29,7 +30,9 @@ class ActivityController extends Controller
     {
         $activityTypes = ActivityType::all();
 
-        return view('activities.create', compact('activityTypes'));
+        $activityStatus = ActivityStatus::pluck('name', 'id');
+
+        return view('activities.create', compact('activityTypes', 'activityStatus'));
     }
 
     public function createSpeaker(Activity $activity)
@@ -103,9 +106,10 @@ class ActivityController extends Controller
     public function edit(Activity $activity)
     {
         $activityTypes = ActivityType::all();
+        $activityStatus = ActivityStatus::pluck('name', 'id');
         $activity->load(['type', 'status', 'organizer', 'activitySpeakers.speaker']);
 
-        return view('activities.edit', compact('activity', 'activityTypes'));
+        return view('activities.edit', compact('activity', 'activityTypes', 'activityStatus'));
     }
 
     public function update(Request $request, Activity $activity, ActivityService $activityService)

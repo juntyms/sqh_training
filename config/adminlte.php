@@ -337,7 +337,31 @@ return [
             'icon' => 'fas fa-fw fa-users',
         ],
         ['header' => 'CERTIFICATES'],
-        ['header' => 'ASSESSMENT'],
+        ['header' => 'ASSESSMENT & EVALUATION'],
+        [
+            'text' => 'Assessment Forms',
+            'icon' => 'fas fa-fw fa-file-alt',
+            'submenu' => [
+                [
+                    'text' => 'All Forms',
+                    'route' => 'assessment-forms.index',
+                ],
+                [
+                    'text' => 'Create Form',
+                    'route' => 'assessment-forms.create',
+                ],
+            ],
+        ],
+        [
+            'text' => 'All Assessments',
+            'url' => '#',
+            'icon' => 'fas fa-fw fa-chart-bar',
+        ],
+        [
+            'text' => 'New Assessment',
+            'url' => '#',
+            'icon' => 'fas fa-fw fa-plus',
+        ],
         ['header' => 'CONFIGURE'],
         [
             'text' => 'Users',
@@ -345,11 +369,11 @@ return [
             'submenu' => [
                 [
                     'text' => 'All Users',
-                    'url' => '#',
+                    'route' => 'users.index',
                 ],
                 [
-                    'text' => 'Add Users',
-                    'url' => '#',
+                    'text' => 'New Users',
+                    'route' => 'users.create',
                 ],
             ],
         ],
@@ -367,6 +391,8 @@ return [
                 ],
             ],
         ],
+
+
         [
             'text' => 'Finances',
             'icon' => 'fas fa-fw fa-share',
